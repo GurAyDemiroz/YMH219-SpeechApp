@@ -180,6 +180,34 @@ public partial class Form1 : Form
         lblDurum.Text = "Dinleniyor, mikrofona konuşun";
     }
 
+    private void btnDosyadanTani_Click(object sender, EventArgs e)
+    {
+        if (openFileDialog1.ShowDialog() != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            tanima.DosyadanTani(cmbTaniyici.SelectedIndex, openFileDialog1.FileName);
+        }
+        catch (KonusmaHatasi hata)
+        {
+            MessageBox.Show(hata.Message, "Konuşma Tanıma", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            lblDurum.Text = "Dosyadan tanıma başlatılamadı";
+            return;
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show("Dosyadan tanıma başlatılamadı:\n" + hata.Message, "Konuşma Tanıma", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            lblDurum.Text = "Dosyadan tanıma başlatılamadı";
+            return;
+        }
+
+        DurumSeridiniGuncelle();
+        lblDurum.Text = "Dosya tanınıyor: " + openFileDialog1.FileName;
+    }
+
     private void btnDinlemeyiDurdur_Click(object sender, EventArgs e)
     {
         tanima.Durdur();
@@ -259,12 +287,24 @@ public partial class Form1 : Form
     void Tanima_DinlemeBitti()
     {
         DurumSeridiniGuncelle();
-        lblDurum.Text = "Dinleme durduruldu";
+        if (tanima.DosyadanTaniyor)
+        {
+            lblDurum.Text = "Dosyadan tanıma bitti";
+        }
+        else
+        {
+            lblDurum.Text = "Dinleme durduruldu";
+        }
     }
 
     void DurumSeridiniGuncelle()
     {
-        if (tanima.Dinliyor)
+        if (tanima.Dinliyor && tanima.DosyadanTaniyor)
+        {
+            pnlDurum.BackColor = Color.Firebrick;
+            lblIslem.Text = "● DOSYADAN TANINIYOR";
+        }
+        else if (tanima.Dinliyor)
         {
             pnlDurum.BackColor = Color.Firebrick;
             lblIslem.Text = "● DİNLENİYOR - mikrofona konuşun";
@@ -302,6 +342,7 @@ public partial class Form1 : Form
         btnWavKaydet.Enabled = !okuyucu.Okuyor;
 
         btnDinle.Enabled = !tanima.Dinliyor && !okuyucu.Okuyor;
+        btnDosyadanTani.Enabled = !tanima.Dinliyor && !okuyucu.Okuyor;
         btnDinlemeyiDurdur.Enabled = tanima.Dinliyor;
         cmbTaniyici.Enabled = !tanima.Dinliyor;
     }

@@ -296,6 +296,7 @@ partial class Form1
         btnDosyadanTani.TabIndex = 4;
         btnDosyadanTani.Text = "WAV Dosyasından Tanı";
         btnDosyadanTani.UseVisualStyleBackColor = true;
+        btnDosyadanTani.Click += btnDosyadanTani_Click;
         //
         // lblTaninan
         //

@@ -8,6 +8,7 @@ public class KonusmaTanima
     List<RecognizerInfo> taniyicilar;
 
     public bool Dinliyor { get; private set; }
+    public bool DosyadanTaniyor { get; private set; }
     public List<TanimaSonucu> Sonuclar { get; private set; }
 
     public event SonucOlayi? MetinTanindi;
@@ -23,6 +24,7 @@ public class KonusmaTanima
             this.taniyicilar.Add(bilgi);
         }
         this.Dinliyor = false;
+        this.DosyadanTaniyor = false;
         this.Sonuclar = new List<TanimaSonucu>();
     }
 
@@ -51,6 +53,25 @@ public class KonusmaTanima
         yeniMotor.RecognizeAsync(RecognizeMode.Multiple);
         motor = yeniMotor;
         Dinliyor = true;
+        DosyadanTaniyor = false;
+    }
+
+    public void DosyadanTani(int taniyiciSirasi, string yol)
+    {
+        SpeechRecognitionEngine yeniMotor = MotorOlustur(taniyiciSirasi);
+        try
+        {
+            yeniMotor.SetInputToWaveFile(yol);
+        }
+        catch (Exception hata)
+        {
+            yeniMotor.Dispose();
+            throw new KonusmaHatasi("WAV dosyası açılamadı ya da biçimi desteklenmiyor.\n\n" + hata.Message);
+        }
+        yeniMotor.RecognizeAsync(RecognizeMode.Multiple);
+        motor = yeniMotor;
+        Dinliyor = true;
+        DosyadanTaniyor = true;
     }
 
     public void Durdur()
