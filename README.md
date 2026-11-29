@@ -1,0 +1,33 @@
+# YMH219 - Speech App (Metin Okuma ve Konuşma Tanıma)
+
+Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Yazılan metni sesli okuyan (Text-to-Speech) ve mikrofondan gelen konuşmayı metne çeviren (Speech-to-Text) bir Windows Forms uygulaması.
+
+## Kullanılan Teknolojiler
+
+- C# / .NET 10 (`net10.0-windows`)
+- Windows Forms
+- NuGet: `System.Speech` (Windows'un kendi konuşma motoru, SAPI)
+
+## Kurulum ve Çalıştırma
+
+1. Depoyu indirin:
+   ```
+   git clone https://github.com/GurAyDemiroz/YMH219-SpeechApp.git
+   ```
+2. `YMH219-SpeechApp.csproj` dosyasını Visual Studio ile açın (.NET 10 SDK gerekli). `System.Speech` paketi ilk derlemede NuGet'ten kendiliğinden iner.
+3. F5 ile çalıştırın. Komut satırından çalıştırmak için proje klasöründe `dotnet run` yazmanız yeterli.
+
+## Özellikler
+
+Geliştirme devam ediyor. Föydeki asgari gereksinimler:
+
+- [ ] Metin kutusundaki yazı sesli okunacak (Text-to-Speech)
+- [ ] Okuma için Başlat, Duraklat / Durdur ve Temizle butonları olacak
+- [ ] Mikrofondan alınan konuşma metin alanına yazılacak (Speech-to-Text)
+- [ ] Mikrofon ya da konuşma servisi yoksa anlaşılır bir hata mesajı verilecek
+- [ ] Hangi işlemin aktif olduğu (okunuyor / dinleniyor / hazır) ekranda görünecek
+
+## Öğrenci
+
+- Ad Soyad: Güray Demiröz
+- Öğrenci No: 235541101
