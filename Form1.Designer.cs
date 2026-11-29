@@ -42,6 +42,7 @@ partial class Form1
         lblHiz = new Label();
         trkHiz = new TrackBar();
         lblHizDegeri = new Label();
+        btnWavKaydet = new Button();
         grpTanima = new GroupBox();
         lblTaniyici = new Label();
         cmbTaniyici = new ComboBox();
@@ -59,6 +60,7 @@ partial class Form1
         lblDurum = new ToolStripStatusLabel();
         saveFileDialog1 = new SaveFileDialog();
         openFileDialog1 = new OpenFileDialog();
+        saveFileDialog2 = new SaveFileDialog();
         pnlDurum.SuspendLayout();
         grpOkuma.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)trkHiz).BeginInit();
@@ -100,6 +102,7 @@ partial class Form1
         grpOkuma.Controls.Add(lblHiz);
         grpOkuma.Controls.Add(trkHiz);
         grpOkuma.Controls.Add(lblHizDegeri);
+        grpOkuma.Controls.Add(btnWavKaydet);
         grpOkuma.Location = new Point(12, 72);
         grpOkuma.Name = "grpOkuma";
         grpOkuma.Size = new Size(436, 500);
@@ -214,6 +217,16 @@ partial class Form1
         lblHizDegeri.Size = new Size(13, 15);
         lblHizDegeri.TabIndex = 10;
         lblHizDegeri.Text = "0";
+        //
+        // btnWavKaydet
+        //
+        btnWavKaydet.Location = new Point(12, 456);
+        btnWavKaydet.Name = "btnWavKaydet";
+        btnWavKaydet.Size = new Size(150, 34);
+        btnWavKaydet.TabIndex = 11;
+        btnWavKaydet.Text = "WAV Olarak Kaydet";
+        btnWavKaydet.UseVisualStyleBackColor = true;
+        btnWavKaydet.Click += btnWavKaydet_Click;
         //
         // grpTanima
         //
@@ -379,6 +392,12 @@ partial class Form1
         openFileDialog1.Filter = "WAV ses dosyası (*.wav)|*.wav";
         openFileDialog1.Title = "Tanınacak WAV Dosyasını Seç";
         //
+        // saveFileDialog2
+        //
+        saveFileDialog2.DefaultExt = "wav";
+        saveFileDialog2.Filter = "WAV ses dosyası (*.wav)|*.wav";
+        saveFileDialog2.Title = "Okunan Metni WAV Olarak Kaydet";
+        //
         // Form1
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -423,6 +442,7 @@ partial class Form1
     private Label lblHiz;
     private TrackBar trkHiz;
     private Label lblHizDegeri;
+    private Button btnWavKaydet;
     private GroupBox grpTanima;
     private Label lblTaniyici;
     private ComboBox cmbTaniyici;
@@ -440,4 +460,5 @@ partial class Form1
     private ToolStripStatusLabel lblDurum;
     private SaveFileDialog saveFileDialog1;
     private OpenFileDialog openFileDialog1;
+    private SaveFileDialog saveFileDialog2;
 }

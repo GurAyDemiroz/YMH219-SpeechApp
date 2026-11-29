@@ -82,6 +82,32 @@ public partial class Form1 : Form
         lblDurum.Text = "Metin okunuyor (" + rtbMetin.Text.Length + " karakter)";
     }
 
+    private void btnWavKaydet_Click(object sender, EventArgs e)
+    {
+        if (rtbMetin.Text.Trim() == "")
+        {
+            MessageBox.Show("Kaydedilecek bir metin yazın.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            rtbMetin.Focus();
+            return;
+        }
+
+        saveFileDialog2.FileName = "okunan-metin-" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm") + ".wav";
+        if (saveFileDialog2.ShowDialog() != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            okuyucu.WavOlarakKaydet(rtbMetin.Text, saveFileDialog2.FileName);
+            lblDurum.Text = "Ses dosyası kaydedildi: " + saveFileDialog2.FileName;
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show("Ses dosyası kaydedilemedi:\n" + hata.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
     void Okuyucu_OkumaBasladi()
     {
         DurumSeridiniGuncelle();
@@ -273,6 +299,7 @@ public partial class Form1 : Form
         rtbMetin.ReadOnly = okuyucu.Okuyor;
         cmbSes.Enabled = !okuyucu.Okuyor;
         trkHiz.Enabled = !okuyucu.Okuyor;
+        btnWavKaydet.Enabled = !okuyucu.Okuyor;
 
         btnDinle.Enabled = !tanima.Dinliyor && !okuyucu.Okuyor;
         btnDinlemeyiDurdur.Enabled = tanima.Dinliyor;

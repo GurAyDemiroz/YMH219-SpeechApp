@@ -79,6 +79,19 @@ public class SesliOkuyucu
         }
     }
 
+    public void WavOlarakKaydet(string metin, string yol)
+    {
+        sentezleyici.SetOutputToWaveFile(yol);
+        try
+        {
+            sentezleyici.Speak(metin);
+        }
+        finally
+        {
+            sentezleyici.SetOutputToDefaultAudioDevice();
+        }
+    }
+
     public void Duraklat()
     {
         if (Okuyor && !Duraklatildi)

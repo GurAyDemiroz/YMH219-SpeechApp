@@ -30,6 +30,7 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 İsteğe bağlı olanlardan yapmayı düşündüklerim:
 
 - [x] Ses seçimi ve okuma hızı: bilgisayarda yüklü sesler listeden seçiliyor, hız -10 ile 10 arasında ayarlanıyor. Okuma sürerken bu ayarlar kilitli.
+- [x] Okunacak metni .wav ses dosyası olarak kaydetme. Bilgisayarda hoparlör olmasa da çalışıyor.
 - [x] Tanınan metni .txt dosyasına kaydetme: metin ve zaman damgalı sonuçlar seçilen dosyaya yazılıyor. Dosya yazılamazsa hata mesajı çıkıyor.
 - [x] Tanıma sonuçlarını zaman damgasıyla listeleme: her tanınan cümle saati ve tanıyıcının güven yüzdesiyle listeye ekleniyor. Temizle ile liste ve metin siliniyor, "Okuma Alanına Aktar" tanınan metni sesli okunacak metin kutusuna koyuyor.
 
