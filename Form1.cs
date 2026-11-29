@@ -3,6 +3,7 @@ namespace YMH219_SpeechApp;
 public partial class Form1 : Form
 {
     SesliOkuyucu okuyucu;
+    KonusmaTanima tanima;
 
     public Form1()
     {
@@ -11,6 +12,10 @@ public partial class Form1 : Form
         okuyucu = new SesliOkuyucu();
         okuyucu.OkumaBasladi += Okuyucu_OkumaBasladi;
         okuyucu.OkumaBitti += Okuyucu_OkumaBitti;
+
+        tanima = new KonusmaTanima();
+        tanima.MetinTanindi += Tanima_MetinTanindi;
+        tanima.DinlemeBitti += Tanima_DinlemeBitti;
     }
 
     private void Form1_Load(object sender, EventArgs e)
@@ -24,7 +29,18 @@ public partial class Form1 : Form
         {
             cmbSes.SelectedItem = okuyucu.SeciliSes;
         }
-        lblDurum.Text = "Hazır. Yüklü ses sayısı: " + sesler.Count;
+
+        List<string> taniyicilar = tanima.TaniyicilariGetir();
+        foreach (string taniyici in taniyicilar)
+        {
+            cmbTaniyici.Items.Add(taniyici);
+        }
+        if (taniyicilar.Count > 0)
+        {
+            cmbTaniyici.SelectedIndex = 0;
+        }
+
+        lblDurum.Text = "Hazır. Yüklü ses: " + sesler.Count + ", konuşma tanıyıcı: " + taniyicilar.Count;
     }
 
     private void cmbSes_SelectedIndexChanged(object sender, EventArgs e)
@@ -102,9 +118,51 @@ public partial class Form1 : Form
         lblDurum.Text = "Metin temizlendi";
     }
 
+    private void btnDinle_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            tanima.MikrofondanDinle(cmbTaniyici.SelectedIndex);
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show("Dinleme başlatılamadı:\n" + hata.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+
+        DurumSeridiniGuncelle();
+        lblDurum.Text = "Dinleniyor, mikrofona konuşun";
+    }
+
+    private void btnDinlemeyiDurdur_Click(object sender, EventArgs e)
+    {
+        tanima.Durdur();
+    }
+
+    void Tanima_MetinTanindi(string metin)
+    {
+        if (txtTaninan.Text != "")
+        {
+            txtTaninan.AppendText(" ");
+        }
+        txtTaninan.AppendText(metin);
+        lblDurum.Text = "Tanındı: " + metin;
+    }
+
+    void Tanima_DinlemeBitti()
+    {
+        DurumSeridiniGuncelle();
+        lblDurum.Text = "Dinleme durduruldu";
+    }
+
     void DurumSeridiniGuncelle()
     {
-        if (okuyucu.Duraklatildi)
+        if (tanima.Dinliyor)
+        {
+            pnlDurum.BackColor = Color.Firebrick;
+            lblIslem.Text = "● DİNLENİYOR - mikrofona konuşun";
+        }
+        else if (okuyucu.Duraklatildi)
         {
             pnlDurum.BackColor = Color.DarkOrange;
             lblIslem.Text = "OKUMA DURAKLATILDI";
@@ -120,7 +178,7 @@ public partial class Form1 : Form
             lblIslem.Text = "HAZIR";
         }
 
-        btnOku.Enabled = !okuyucu.Okuyor;
+        btnOku.Enabled = !okuyucu.Okuyor && !tanima.Dinliyor;
         btnDuraklat.Enabled = okuyucu.Okuyor;
         btnDurdur.Enabled = okuyucu.Okuyor;
         if (okuyucu.Duraklatildi)
@@ -134,10 +192,15 @@ public partial class Form1 : Form
         rtbMetin.ReadOnly = okuyucu.Okuyor;
         cmbSes.Enabled = !okuyucu.Okuyor;
         trkHiz.Enabled = !okuyucu.Okuyor;
+
+        btnDinle.Enabled = !tanima.Dinliyor && !okuyucu.Okuyor;
+        btnDinlemeyiDurdur.Enabled = tanima.Dinliyor;
+        cmbTaniyici.Enabled = !tanima.Dinliyor;
     }
 
     private void Form1_FormClosing(object sender, FormClosingEventArgs e)
     {
         okuyucu.Kapat();
+        tanima.Kapat();
     }
 }

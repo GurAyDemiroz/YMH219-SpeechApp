@@ -262,6 +262,7 @@ partial class Form1
         btnDinle.TabIndex = 2;
         btnDinle.Text = "Dinlemeyi Başlat";
         btnDinle.UseVisualStyleBackColor = true;
+        btnDinle.Click += btnDinle_Click;
         //
         // btnDinlemeyiDurdur
         //
@@ -272,6 +273,7 @@ partial class Form1
         btnDinlemeyiDurdur.TabIndex = 3;
         btnDinlemeyiDurdur.Text = "Durdur";
         btnDinlemeyiDurdur.UseVisualStyleBackColor = true;
+        btnDinlemeyiDurdur.Click += btnDinlemeyiDurdur_Click;
         //
         // btnDosyadanTani
         //
