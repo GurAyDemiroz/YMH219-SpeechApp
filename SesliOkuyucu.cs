@@ -9,6 +9,25 @@ public class SesliOkuyucu
     public bool Okuyor { get; private set; }
     public bool Duraklatildi { get; private set; }
 
+    public int Hiz
+    {
+        get { return sentezleyici.Rate; }
+        set { sentezleyici.Rate = value; }
+    }
+
+    public string SeciliSes
+    {
+        get
+        {
+            string? ad = sentezleyici.Voice.Name;
+            if (ad == null)
+            {
+                return "";
+            }
+            return ad;
+        }
+    }
+
     public event DurumOlayi? OkumaBasladi;
     public event BitisOlayi? OkumaBitti;
 
@@ -19,6 +38,25 @@ public class SesliOkuyucu
         this.sentezleyici.SpeakCompleted += Sentezleyici_SpeakCompleted;
         this.Okuyor = false;
         this.Duraklatildi = false;
+    }
+
+    public List<string> SesleriGetir()
+    {
+        List<string> sesler = new List<string>();
+        foreach (InstalledVoice ses in sentezleyici.GetInstalledVoices())
+        {
+            string? ad = ses.VoiceInfo.Name;
+            if (ses.Enabled && ad != null)
+            {
+                sesler.Add(ad);
+            }
+        }
+        return sesler;
+    }
+
+    public void SesSec(string sesAdi)
+    {
+        sentezleyici.SelectVoice(sesAdi);
     }
 
     public void Oku(string metin)

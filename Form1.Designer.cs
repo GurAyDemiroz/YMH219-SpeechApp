@@ -184,6 +184,7 @@ partial class Form1
         cmbSes.Name = "cmbSes";
         cmbSes.Size = new Size(356, 23);
         cmbSes.TabIndex = 7;
+        cmbSes.SelectedIndexChanged += cmbSes_SelectedIndexChanged;
         //
         // lblHiz
         //
@@ -203,6 +204,7 @@ partial class Form1
         trkHiz.Name = "trkHiz";
         trkHiz.Size = new Size(310, 45);
         trkHiz.TabIndex = 9;
+        trkHiz.ValueChanged += trkHiz_ValueChanged;
         //
         // lblHizDegeri
         //
@@ -386,6 +388,7 @@ partial class Form1
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Speech App - Metin Okuma ve Konuşma Tanıma";
         FormClosing += Form1_FormClosing;
+        Load += Form1_Load;
         pnlDurum.ResumeLayout(false);
         grpOkuma.ResumeLayout(false);
         grpOkuma.PerformLayout();

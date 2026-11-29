@@ -13,6 +13,32 @@ public partial class Form1 : Form
         okuyucu.OkumaBitti += Okuyucu_OkumaBitti;
     }
 
+    private void Form1_Load(object sender, EventArgs e)
+    {
+        List<string> sesler = okuyucu.SesleriGetir();
+        foreach (string ses in sesler)
+        {
+            cmbSes.Items.Add(ses);
+        }
+        if (sesler.Count > 0)
+        {
+            cmbSes.SelectedItem = okuyucu.SeciliSes;
+        }
+        lblDurum.Text = "Hazır. Yüklü ses sayısı: " + sesler.Count;
+    }
+
+    private void cmbSes_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        okuyucu.SesSec(cmbSes.Text);
+        lblDurum.Text = "Seçilen ses: " + cmbSes.Text;
+    }
+
+    private void trkHiz_ValueChanged(object sender, EventArgs e)
+    {
+        okuyucu.Hiz = trkHiz.Value;
+        lblHizDegeri.Text = trkHiz.Value.ToString();
+    }
+
     private void btnOku_Click(object sender, EventArgs e)
     {
         if (rtbMetin.Text.Trim() == "")
@@ -106,6 +132,8 @@ public partial class Form1 : Form
             btnDuraklat.Text = "Duraklat";
         }
         rtbMetin.ReadOnly = okuyucu.Okuyor;
+        cmbSes.Enabled = !okuyucu.Okuyor;
+        trkHiz.Enabled = !okuyucu.Okuyor;
     }
 
     private void Form1_FormClosing(object sender, FormClosingEventArgs e)

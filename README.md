@@ -29,7 +29,7 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
 İsteğe bağlı olanlardan yapmayı düşündüklerim:
 
-- [ ] Ses seçimi ve okuma hızı
+- [x] Ses seçimi ve okuma hızı: bilgisayarda yüklü sesler listeden seçiliyor, hız -10 ile 10 arasında ayarlanıyor. Okuma sürerken bu ayarlar kilitli.
 - [ ] Tanınan metni .txt dosyasına kaydetme
 - [ ] Tanıma sonuçlarını zaman damgasıyla listeleme
 
