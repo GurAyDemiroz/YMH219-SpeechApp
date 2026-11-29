@@ -8,8 +8,9 @@ public class KonusmaTanima
     List<RecognizerInfo> taniyicilar;
 
     public bool Dinliyor { get; private set; }
+    public List<TanimaSonucu> Sonuclar { get; private set; }
 
-    public event YaziOlayi? MetinTanindi;
+    public event SonucOlayi? MetinTanindi;
     public event DurumOlayi? DinlemeBitti;
     public event DurumOlayi? Anlasilamadi;
     public event YaziOlayi? HataOlustu;
@@ -22,6 +23,7 @@ public class KonusmaTanima
             this.taniyicilar.Add(bilgi);
         }
         this.Dinliyor = false;
+        this.Sonuclar = new List<TanimaSonucu>();
     }
 
     public List<string> TaniyicilariGetir()
@@ -57,6 +59,11 @@ public class KonusmaTanima
         {
             motor.RecognizeAsyncCancel();
         }
+    }
+
+    public void SonuclariTemizle()
+    {
+        Sonuclar.Clear();
     }
 
     public void Kapat()
@@ -99,9 +106,11 @@ public class KonusmaTanima
 
     void Motor_SpeechRecognized(object? sender, SpeechRecognizedEventArgs e)
     {
+        TanimaSonucu sonuc = new TanimaSonucu(e.Result.Text, (int)(e.Result.Confidence * 100));
+        Sonuclar.Add(sonuc);
         if (MetinTanindi != null)
         {
-            MetinTanindi(e.Result.Text);
+            MetinTanindi(sonuc);
         }
     }
 

@@ -314,6 +314,7 @@ partial class Form1
         //
         // lstSonuclar
         //
+        lstSonuclar.Font = new Font("Consolas", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 162);
         lstSonuclar.FormattingEnabled = true;
         lstSonuclar.HorizontalScrollbar = true;
         lstSonuclar.IntegralHeight = false;
@@ -339,6 +340,7 @@ partial class Form1
         btnTanimaTemizle.TabIndex = 10;
         btnTanimaTemizle.Text = "Temizle";
         btnTanimaTemizle.UseVisualStyleBackColor = true;
+        btnTanimaTemizle.Click += btnTanimaTemizle_Click;
         //
         // btnOkumayaAktar
         //
@@ -348,6 +350,7 @@ partial class Form1
         btnOkumayaAktar.TabIndex = 11;
         btnOkumayaAktar.Text = "Okuma Alanına Aktar";
         btnOkumayaAktar.UseVisualStyleBackColor = true;
+        btnOkumayaAktar.Click += btnOkumayaAktar_Click;
         //
         // statusStrip1
         //

@@ -159,14 +159,40 @@ public partial class Form1 : Form
         tanima.Durdur();
     }
 
-    void Tanima_MetinTanindi(string metin)
+    void Tanima_MetinTanindi(TanimaSonucu sonuc)
     {
         if (txtTaninan.Text != "")
         {
             txtTaninan.AppendText(" ");
         }
-        txtTaninan.AppendText(metin);
-        lblDurum.Text = "Tanındı: " + metin;
+        txtTaninan.AppendText(sonuc.Metin);
+
+        lstSonuclar.Items.Add(sonuc);
+        lstSonuclar.TopIndex = lstSonuclar.Items.Count - 1;
+        lblDurum.Text = "Tanındı: " + sonuc.Metin;
+    }
+
+    private void btnTanimaTemizle_Click(object sender, EventArgs e)
+    {
+        tanima.SonuclariTemizle();
+        txtTaninan.Clear();
+        lstSonuclar.Items.Clear();
+        lblDurum.Text = "Tanınan metin ve sonuç listesi temizlendi";
+    }
+
+    private void btnOkumayaAktar_Click(object sender, EventArgs e)
+    {
+        if (txtTaninan.Text.Trim() == "")
+        {
+            MessageBox.Show("Aktarılacak tanınmış bir metin yok.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        if (okuyucu.Okuyor)
+        {
+            okuyucu.Durdur();
+        }
+        rtbMetin.Text = txtTaninan.Text;
+        lblDurum.Text = "Tanınan metin okuma alanına aktarıldı";
     }
 
     void Tanima_Anlasilamadi()
