@@ -133,6 +133,7 @@ partial class Form1
         btnOku.TabIndex = 2;
         btnOku.Text = "Oku";
         btnOku.UseVisualStyleBackColor = true;
+        btnOku.Click += btnOku_Click;
         //
         // btnDuraklat
         //
@@ -381,6 +382,7 @@ partial class Form1
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Speech App - Metin Okuma ve Konuşma Tanıma";
+        FormClosing += Form1_FormClosing;
         pnlDurum.ResumeLayout(false);
         grpOkuma.ResumeLayout(false);
         grpOkuma.PerformLayout();
