@@ -27,6 +27,14 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 - [ ] Mikrofon ya da konuşma servisi yoksa anlaşılır bir hata mesajı verilecek
 - [ ] Hangi işlemin aktif olduğu (okunuyor / dinleniyor / hazır) ekranda görünecek
 
+İsteğe bağlı olanlardan yapmayı düşündüklerim:
+
+- [ ] Ses seçimi ve okuma hızı
+- [ ] Tanınan metni .txt dosyasına kaydetme
+- [ ] Tanıma sonuçlarını zaman damgasıyla listeleme
+
+Form tasarımı hazır: solda metin okuma, sağda konuşma tanıma bölümü, üstte hangi işlemin yapıldığını gösteren renkli bir şerit var.
+
 ## Öğrenci
 
 - Ad Soyad: Güray Demiröz
