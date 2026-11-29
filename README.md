@@ -24,7 +24,7 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 - [x] Metin kutusundaki yazı "Oku" butonuyla sesli okunuyor (Text-to-Speech). Okuma sürerken üstteki şerit yeşil olup "OKUNUYOR" yazıyor.
 - [x] Duraklat / Devam Et, Durdur ve Temizle butonları var. Duraklatınca şerit turuncu oluyor; Temizle okumayı da durdurup metni siliyor.
 - [x] "Dinlemeyi Başlat" ile mikrofondan gelen konuşma tanınıp sağdaki metin alanına ekleniyor (Speech-to-Text). Dinlerken şerit kırmızı olup "DİNLENİYOR" yazıyor.
-- [ ] Mikrofon ya da konuşma servisi yoksa anlaşılır bir hata mesajı verilecek
+- [x] Mikrofon bulunamazsa, bilgisayarda konuşma tanıyıcı ya da okuma sesi yoksa veya ses çıkışı kullanılamıyorsa ne yapılması gerektiğini anlatan bir hata mesajı çıkıyor. Söylenen anlaşılamazsa alttaki durum çubuğunda yazıyor.
 - [x] Hangi işlemin aktif olduğu üstteki renkli şeritte görünüyor: gri HAZIR, yeşil OKUNUYOR, turuncu DURAKLATILDI, kırmızı DİNLENİYOR.
 
 İsteğe bağlı olanlardan yapmayı düşündüklerim:

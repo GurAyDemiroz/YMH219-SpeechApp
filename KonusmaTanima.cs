@@ -11,6 +11,8 @@ public class KonusmaTanima
 
     public event YaziOlayi? MetinTanindi;
     public event DurumOlayi? DinlemeBitti;
+    public event DurumOlayi? Anlasilamadi;
+    public event YaziOlayi? HataOlustu;
 
     public KonusmaTanima()
     {
@@ -35,7 +37,15 @@ public class KonusmaTanima
     public void MikrofondanDinle(int taniyiciSirasi)
     {
         SpeechRecognitionEngine yeniMotor = MotorOlustur(taniyiciSirasi);
-        yeniMotor.SetInputToDefaultAudioDevice();
+        try
+        {
+            yeniMotor.SetInputToDefaultAudioDevice();
+        }
+        catch (Exception)
+        {
+            yeniMotor.Dispose();
+            throw new KonusmaHatasi("Mikrofon bulunamadı ya da kullanılamıyor.\n\nBilgisayara bir mikrofon bağlı olduğundan ve Windows ayarlarında (Gizlilik ve güvenlik > Mikrofon) mikrofon erişiminin açık olduğundan emin olun.");
+        }
         yeniMotor.RecognizeAsync(RecognizeMode.Multiple);
         motor = yeniMotor;
         Dinliyor = true;
@@ -61,10 +71,28 @@ public class KonusmaTanima
 
     SpeechRecognitionEngine MotorOlustur(int taniyiciSirasi)
     {
+        if (taniyicilar.Count == 0)
+        {
+            throw new KonusmaHatasi("Bu bilgisayarda yüklü bir konuşma tanıyıcı bulunamadı, konuşma tanıma servisine erişilemiyor.\n\nWindows'ta Ayarlar > Zaman ve dil > Konuşma bölümünden konuşma tanımayı destekleyen bir dil (ör. English - United States) yükleyip tekrar deneyin.");
+        }
+        if (taniyiciSirasi < 0 || taniyiciSirasi >= taniyicilar.Count)
+        {
+            throw new KonusmaHatasi("Listeden bir tanıyıcı seçin.");
+        }
+
         Kapat();
         SpeechRecognitionEngine yeniMotor = new SpeechRecognitionEngine(taniyicilar[taniyiciSirasi]);
-        yeniMotor.LoadGrammar(new DictationGrammar());
+        try
+        {
+            yeniMotor.LoadGrammar(new DictationGrammar());
+        }
+        catch (Exception hata)
+        {
+            yeniMotor.Dispose();
+            throw new KonusmaHatasi("Seçilen tanıyıcı serbest konuşmayı (dikte) desteklemiyor.\n\n" + hata.Message);
+        }
         yeniMotor.SpeechRecognized += Motor_SpeechRecognized;
+        yeniMotor.SpeechRecognitionRejected += Motor_SpeechRecognitionRejected;
         yeniMotor.RecognizeCompleted += Motor_RecognizeCompleted;
         return yeniMotor;
     }
@@ -77,9 +105,21 @@ public class KonusmaTanima
         }
     }
 
+    void Motor_SpeechRecognitionRejected(object? sender, SpeechRecognitionRejectedEventArgs e)
+    {
+        if (Anlasilamadi != null)
+        {
+            Anlasilamadi();
+        }
+    }
+
     void Motor_RecognizeCompleted(object? sender, RecognizeCompletedEventArgs e)
     {
         Dinliyor = false;
+        if (e.Error != null && HataOlustu != null)
+        {
+            HataOlustu("Konuşma tanıma sırasında bir hata oluştu:\n" + e.Error.Message);
+        }
         if (DinlemeBitti != null)
         {
             DinlemeBitti();

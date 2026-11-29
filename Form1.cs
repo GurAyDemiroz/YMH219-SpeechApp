@@ -12,10 +12,13 @@ public partial class Form1 : Form
         okuyucu = new SesliOkuyucu();
         okuyucu.OkumaBasladi += Okuyucu_OkumaBasladi;
         okuyucu.OkumaBitti += Okuyucu_OkumaBitti;
+        okuyucu.HataOlustu += HataGoster;
 
         tanima = new KonusmaTanima();
         tanima.MetinTanindi += Tanima_MetinTanindi;
         tanima.DinlemeBitti += Tanima_DinlemeBitti;
+        tanima.Anlasilamadi += Tanima_Anlasilamadi;
+        tanima.HataOlustu += HataGoster;
     }
 
     private void Form1_Load(object sender, EventArgs e)
@@ -35,10 +38,11 @@ public partial class Form1 : Form
         {
             cmbTaniyici.Items.Add(taniyici);
         }
-        if (taniyicilar.Count > 0)
+        if (taniyicilar.Count == 0)
         {
-            cmbTaniyici.SelectedIndex = 0;
+            cmbTaniyici.Items.Add("(yüklü konuşma tanıyıcı yok)");
         }
+        cmbTaniyici.SelectedIndex = 0;
 
         lblDurum.Text = "Hazır. Yüklü ses: " + sesler.Count + ", konuşma tanıyıcı: " + taniyicilar.Count;
     }
@@ -64,7 +68,16 @@ public partial class Form1 : Form
             return;
         }
 
-        okuyucu.Oku(rtbMetin.Text);
+        try
+        {
+            okuyucu.Oku(rtbMetin.Text);
+        }
+        catch (KonusmaHatasi hata)
+        {
+            MessageBox.Show(hata.Message, "Metin Okuma", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            lblDurum.Text = "Metin okunamadı";
+            return;
+        }
         DurumSeridiniGuncelle();
         lblDurum.Text = "Metin okunuyor (" + rtbMetin.Text.Length + " karakter)";
     }
@@ -124,9 +137,16 @@ public partial class Form1 : Form
         {
             tanima.MikrofondanDinle(cmbTaniyici.SelectedIndex);
         }
+        catch (KonusmaHatasi hata)
+        {
+            MessageBox.Show(hata.Message, "Konuşma Tanıma", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            lblDurum.Text = "Dinleme başlatılamadı";
+            return;
+        }
         catch (Exception hata)
         {
-            MessageBox.Show("Dinleme başlatılamadı:\n" + hata.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("Dinleme başlatılamadı:\n" + hata.Message, "Konuşma Tanıma", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            lblDurum.Text = "Dinleme başlatılamadı";
             return;
         }
 
@@ -147,6 +167,16 @@ public partial class Form1 : Form
         }
         txtTaninan.AppendText(metin);
         lblDurum.Text = "Tanındı: " + metin;
+    }
+
+    void Tanima_Anlasilamadi()
+    {
+        lblDurum.Text = "Söylenen anlaşılamadı, tekrar deneyin";
+    }
+
+    void HataGoster(string mesaj)
+    {
+        MessageBox.Show(mesaj, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 
     void Tanima_DinlemeBitti()

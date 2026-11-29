@@ -30,6 +30,7 @@ public class SesliOkuyucu
 
     public event DurumOlayi? OkumaBasladi;
     public event BitisOlayi? OkumaBitti;
+    public event YaziOlayi? HataOlustu;
 
     public SesliOkuyucu()
     {
@@ -61,8 +62,21 @@ public class SesliOkuyucu
 
     public void Oku(string metin)
     {
+        if (SesleriGetir().Count == 0)
+        {
+            throw new KonusmaHatasi("Bu bilgisayarda yüklü bir okuma sesi bulunamadı.\n\nWindows'ta Ayarlar > Zaman ve dil > Konuşma bölümünden bir ses yükleyin.");
+        }
+
         Okuyor = true;
-        sentezleyici.SpeakAsync(metin);
+        try
+        {
+            sentezleyici.SpeakAsync(metin);
+        }
+        catch (Exception hata)
+        {
+            Okuyor = false;
+            throw new KonusmaHatasi("Metin okunamadı, konuşma servisine erişilemiyor.\n\n" + hata.Message);
+        }
     }
 
     public void Duraklat()
@@ -107,6 +121,10 @@ public class SesliOkuyucu
     {
         Okuyor = false;
         Duraklatildi = false;
+        if (e.Error != null && HataOlustu != null)
+        {
+            HataOlustu("Metin okunamadı. Ses çıkışı (hoparlör ya da kulaklık) bulunamadı ya da kullanılamıyor.\n\n" + e.Error.Message);
+        }
         if (OkumaBitti != null)
         {
             OkumaBitti(e.Cancelled);
