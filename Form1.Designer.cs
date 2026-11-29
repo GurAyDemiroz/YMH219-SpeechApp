@@ -331,6 +331,7 @@ partial class Form1
         btnKaydet.TabIndex = 9;
         btnKaydet.Text = "TXT Olarak Kaydet";
         btnKaydet.UseVisualStyleBackColor = true;
+        btnKaydet.Click += btnKaydet_Click;
         //
         // btnTanimaTemizle
         //

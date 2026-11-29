@@ -66,6 +66,23 @@ public class KonusmaTanima
         Sonuclar.Clear();
     }
 
+    public void TxtOlarakKaydet(string yol, string metin)
+    {
+        using (StreamWriter yazici = new StreamWriter(yol))
+        {
+            yazici.WriteLine("Speech App - Tanınan Metin");
+            yazici.WriteLine("Kaydedilme zamanı: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss"));
+            yazici.WriteLine();
+            yazici.WriteLine(metin);
+            yazici.WriteLine();
+            yazici.WriteLine("Zaman damgalı sonuçlar (" + Sonuclar.Count + " adet):");
+            foreach (TanimaSonucu sonuc in Sonuclar)
+            {
+                yazici.WriteLine(sonuc.ToString());
+            }
+        }
+    }
+
     public void Kapat()
     {
         if (motor != null)

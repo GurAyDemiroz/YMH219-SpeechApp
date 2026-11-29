@@ -180,6 +180,31 @@ public partial class Form1 : Form
         lblDurum.Text = "Tanınan metin ve sonuç listesi temizlendi";
     }
 
+    private void btnKaydet_Click(object sender, EventArgs e)
+    {
+        if (txtTaninan.Text.Trim() == "")
+        {
+            MessageBox.Show("Kaydedilecek bir metin yok.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        saveFileDialog1.FileName = "taninan-metin-" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm") + ".txt";
+        if (saveFileDialog1.ShowDialog() != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            tanima.TxtOlarakKaydet(saveFileDialog1.FileName, txtTaninan.Text);
+            lblDurum.Text = "Metin dosyaya kaydedildi: " + saveFileDialog1.FileName;
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show("Dosya yazılamadı:\n" + hata.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
     private void btnOkumayaAktar_Click(object sender, EventArgs e)
     {
         if (txtTaninan.Text.Trim() == "")
