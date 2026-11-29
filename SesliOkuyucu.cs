@@ -134,9 +134,13 @@ public class SesliOkuyucu
     {
         Okuyor = false;
         Duraklatildi = false;
-        if (e.Error != null && HataOlustu != null)
+        if (e.Error != null)
         {
-            HataOlustu("Metin okunamadı. Ses çıkışı (hoparlör ya da kulaklık) bulunamadı ya da kullanılamıyor.\n\n" + e.Error.Message);
+            if (HataOlustu != null)
+            {
+                HataOlustu("Metin okunamadı. Ses çıkışı (hoparlör ya da kulaklık) bulunamadı ya da kullanılamıyor.\n\n" + e.Error.Message);
+            }
+            return;
         }
         if (OkumaBitti != null)
         {

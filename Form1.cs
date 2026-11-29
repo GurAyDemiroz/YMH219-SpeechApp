@@ -281,6 +281,8 @@ public partial class Form1 : Form
 
     void HataGoster(string mesaj)
     {
+        DurumSeridiniGuncelle();
+        lblDurum.Text = "Hata oluştu";
         MessageBox.Show(mesaj, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 

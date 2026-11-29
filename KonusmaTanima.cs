@@ -163,9 +163,13 @@ public class KonusmaTanima
     void Motor_RecognizeCompleted(object? sender, RecognizeCompletedEventArgs e)
     {
         Dinliyor = false;
-        if (e.Error != null && HataOlustu != null)
+        if (e.Error != null)
         {
-            HataOlustu("Konuşma tanıma sırasında bir hata oluştu:\n" + e.Error.Message);
+            if (HataOlustu != null)
+            {
+                HataOlustu("Konuşma tanıma sırasında bir hata oluştu:\n" + e.Error.Message);
+            }
+            return;
         }
         if (DinlemeBitti != null)
         {
