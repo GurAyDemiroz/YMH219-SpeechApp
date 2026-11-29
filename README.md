@@ -22,7 +22,7 @@ Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Yazılan metni se
 Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
 - [x] Metin kutusundaki yazı "Oku" butonuyla sesli okunuyor (Text-to-Speech). Okuma sürerken üstteki şerit yeşil olup "OKUNUYOR" yazıyor.
-- [ ] Okuma için Başlat, Duraklat / Durdur ve Temizle butonları olacak
+- [x] Duraklat / Devam Et, Durdur ve Temizle butonları var. Duraklatınca şerit turuncu oluyor; Temizle okumayı da durdurup metni siliyor.
 - [ ] Mikrofondan alınan konuşma metin alanına yazılacak (Speech-to-Text)
 - [ ] Mikrofon ya da konuşma servisi yoksa anlaşılır bir hata mesajı verilecek
 - [ ] Hangi işlemin aktif olduğu (okunuyor / dinleniyor / hazır) ekranda görünecek

@@ -32,15 +32,58 @@ public partial class Form1 : Form
         DurumSeridiniGuncelle();
     }
 
-    void Okuyucu_OkumaBitti()
+    void Okuyucu_OkumaBitti(bool iptalEdildi)
     {
         DurumSeridiniGuncelle();
-        lblDurum.Text = "Okuma bitti";
+        if (iptalEdildi)
+        {
+            lblDurum.Text = "Okuma durduruldu";
+        }
+        else
+        {
+            lblDurum.Text = "Okuma bitti";
+        }
+    }
+
+    private void btnDuraklat_Click(object sender, EventArgs e)
+    {
+        if (okuyucu.Duraklatildi)
+        {
+            okuyucu.DevamEt();
+            lblDurum.Text = "Okumaya devam ediliyor";
+        }
+        else
+        {
+            okuyucu.Duraklat();
+            lblDurum.Text = "Okuma duraklatıldı";
+        }
+        DurumSeridiniGuncelle();
+    }
+
+    private void btnDurdur_Click(object sender, EventArgs e)
+    {
+        okuyucu.Durdur();
+    }
+
+    private void btnTemizle_Click(object sender, EventArgs e)
+    {
+        if (okuyucu.Okuyor)
+        {
+            okuyucu.Durdur();
+        }
+        rtbMetin.Clear();
+        rtbMetin.Focus();
+        lblDurum.Text = "Metin temizlendi";
     }
 
     void DurumSeridiniGuncelle()
     {
-        if (okuyucu.Okuyor)
+        if (okuyucu.Duraklatildi)
+        {
+            pnlDurum.BackColor = Color.DarkOrange;
+            lblIslem.Text = "OKUMA DURAKLATILDI";
+        }
+        else if (okuyucu.Okuyor)
         {
             pnlDurum.BackColor = Color.SeaGreen;
             lblIslem.Text = "OKUNUYOR...";
@@ -52,6 +95,16 @@ public partial class Form1 : Form
         }
 
         btnOku.Enabled = !okuyucu.Okuyor;
+        btnDuraklat.Enabled = okuyucu.Okuyor;
+        btnDurdur.Enabled = okuyucu.Okuyor;
+        if (okuyucu.Duraklatildi)
+        {
+            btnDuraklat.Text = "Devam Et";
+        }
+        else
+        {
+            btnDuraklat.Text = "Duraklat";
+        }
         rtbMetin.ReadOnly = okuyucu.Okuyor;
     }
 

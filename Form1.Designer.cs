@@ -144,6 +144,7 @@ partial class Form1
         btnDuraklat.TabIndex = 3;
         btnDuraklat.Text = "Duraklat";
         btnDuraklat.UseVisualStyleBackColor = true;
+        btnDuraklat.Click += btnDuraklat_Click;
         //
         // btnDurdur
         //
@@ -154,6 +155,7 @@ partial class Form1
         btnDurdur.TabIndex = 4;
         btnDurdur.Text = "Durdur";
         btnDurdur.UseVisualStyleBackColor = true;
+        btnDurdur.Click += btnDurdur_Click;
         //
         // btnTemizle
         //
@@ -163,6 +165,7 @@ partial class Form1
         btnTemizle.TabIndex = 5;
         btnTemizle.Text = "Temizle";
         btnTemizle.UseVisualStyleBackColor = true;
+        btnTemizle.Click += btnTemizle_Click;
         //
         // lblSes
         //

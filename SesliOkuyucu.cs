@@ -7,9 +7,10 @@ public class SesliOkuyucu
     SpeechSynthesizer sentezleyici;
 
     public bool Okuyor { get; private set; }
+    public bool Duraklatildi { get; private set; }
 
     public event DurumOlayi? OkumaBasladi;
-    public event DurumOlayi? OkumaBitti;
+    public event BitisOlayi? OkumaBitti;
 
     public SesliOkuyucu()
     {
@@ -17,6 +18,7 @@ public class SesliOkuyucu
         this.sentezleyici.SpeakStarted += Sentezleyici_SpeakStarted;
         this.sentezleyici.SpeakCompleted += Sentezleyici_SpeakCompleted;
         this.Okuyor = false;
+        this.Duraklatildi = false;
     }
 
     public void Oku(string metin)
@@ -25,9 +27,33 @@ public class SesliOkuyucu
         sentezleyici.SpeakAsync(metin);
     }
 
-    public void Kapat()
+    public void Duraklat()
+    {
+        if (Okuyor && !Duraklatildi)
+        {
+            sentezleyici.Pause();
+            Duraklatildi = true;
+        }
+    }
+
+    public void DevamEt()
+    {
+        if (Duraklatildi)
+        {
+            sentezleyici.Resume();
+            Duraklatildi = false;
+        }
+    }
+
+    public void Durdur()
     {
         sentezleyici.SpeakAsyncCancelAll();
+        DevamEt();
+    }
+
+    public void Kapat()
+    {
+        Durdur();
         sentezleyici.Dispose();
     }
 
@@ -42,9 +68,10 @@ public class SesliOkuyucu
     void Sentezleyici_SpeakCompleted(object? sender, SpeakCompletedEventArgs e)
     {
         Okuyor = false;
+        Duraklatildi = false;
         if (OkumaBitti != null)
         {
-            OkumaBitti();
+            OkumaBitti(e.Cancelled);
         }
     }
 }
