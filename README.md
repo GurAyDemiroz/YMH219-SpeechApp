@@ -6,7 +6,8 @@ Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Yazılan metni se
 
 - C# / .NET 10 (`net10.0-windows`)
 - Windows Forms
-- NuGet: `System.Speech` (Windows'un kendi konuşma motoru, SAPI)
+- NuGet: `System.Speech` (Windows'un kendi konuşma motoru, SAPI). Okuma için `SpeechSynthesizer`, tanıma için `SpeechRecognitionEngine` kullandım.
+- Dosya işlemleri: `System.IO` (`StreamWriter`)
 
 ## Kurulum ve Çalıştırma
 
@@ -19,23 +20,55 @@ Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Yazılan metni se
 
 ## Özellikler
 
-Geliştirme devam ediyor. Föydeki asgari gereksinimler:
+Metin okuma (Text-to-Speech):
 
-- [x] Metin kutusundaki yazı "Oku" butonuyla sesli okunuyor (Text-to-Speech). Okuma sürerken üstteki şerit yeşil olup "OKUNUYOR" yazıyor.
-- [x] Duraklat / Devam Et, Durdur ve Temizle butonları var. Duraklatınca şerit turuncu oluyor; Temizle okumayı da durdurup metni siliyor.
-- [x] "Dinlemeyi Başlat" ile mikrofondan gelen konuşma tanınıp sağdaki metin alanına ekleniyor (Speech-to-Text). Dinlerken şerit kırmızı olup "DİNLENİYOR" yazıyor.
-- [x] Mikrofon bulunamazsa, bilgisayarda konuşma tanıyıcı ya da okuma sesi yoksa veya ses çıkışı kullanılamıyorsa ne yapılması gerektiğini anlatan bir hata mesajı çıkıyor. Söylenen anlaşılamazsa alttaki durum çubuğunda yazıyor.
-- [x] Hangi işlemin aktif olduğu üstteki renkli şeritte görünüyor: gri HAZIR, yeşil OKUNUYOR, turuncu DURAKLATILDI, kırmızı DİNLENİYOR.
+- Metin kutusundaki yazı "Oku" butonuyla sesli okunuyor.
+- Duraklat / Devam Et, Durdur ve Temizle butonları var. Temizle okumayı da durdurup metni siliyor.
+- Bilgisayarda yüklü sesler listeden seçiliyor, okuma hızı -10 ile 10 arasında ayarlanıyor.
+- Metin .wav ses dosyası olarak kaydedilebiliyor. Bu, hoparlör olmayan bilgisayarda da çalışıyor.
 
-İsteğe bağlı olanlardan yapmayı düşündüklerim:
+Konuşma tanıma (Speech-to-Text):
 
-- [x] Ses seçimi ve okuma hızı: bilgisayarda yüklü sesler listeden seçiliyor, hız -10 ile 10 arasında ayarlanıyor. Okuma sürerken bu ayarlar kilitli.
-- [x] Okunacak metni .wav ses dosyası olarak kaydetme. Bilgisayarda hoparlör olmasa da çalışıyor.
-- [x] Mikrofon yoksa konuşma bir .wav dosyasından da tanınabiliyor ("WAV Dosyasından Tanı").
-- [x] Tanınan metni .txt dosyasına kaydetme: metin ve zaman damgalı sonuçlar seçilen dosyaya yazılıyor. Dosya yazılamazsa hata mesajı çıkıyor.
-- [x] Tanıma sonuçlarını zaman damgasıyla listeleme: her tanınan cümle saati ve tanıyıcının güven yüzdesiyle listeye ekleniyor. Temizle ile liste ve metin siliniyor, "Okuma Alanına Aktar" tanınan metni sesli okunacak metin kutusuna koyuyor.
+- "Dinlemeyi Başlat" ile mikrofondan gelen konuşma tanınıp metin alanına ekleniyor. Mikrofon yoksa konuşma bir .wav dosyasından da tanınabiliyor.
+- Tanınan her cümle saati ve tanıyıcının güven yüzdesiyle listeye ekleniyor.
+- Tanınan metin ve liste .txt dosyasına kaydedilebiliyor. "Okuma Alanına Aktar" tanınan metni okuma kutusuna koyuyor.
 
-Form tasarımı hazır: solda metin okuma, sağda konuşma tanıma bölümü, üstte hangi işlemin yapıldığını gösteren renkli bir şerit var.
+Durum ve hatalar:
+
+- Üstteki renkli şerit o an ne yapıldığını gösteriyor: gri HAZIR, yeşil OKUNUYOR, turuncu DURAKLATILDI, kırmızı DİNLENİYOR / DOSYADAN TANINIYOR.
+- Mikrofon bulunamazsa, bilgisayarda konuşma tanıyıcı ya da okuma sesi yoksa veya ses çıkışı kullanılamıyorsa ne yapılması gerektiğini anlatan bir hata mesajı çıkıyor. Söylenen anlaşılamazsa alttaki durum çubuğunda yazıyor.
+
+## Sınıflar
+
+| Sınıf | Görevi |
+|---|---|
+| `SesliOkuyucu` | `SpeechSynthesizer` ile okuma: `Oku`, `Duraklat`, `DevamEt`, `Durdur`, ses seçimi, hız, `WavOlarakKaydet`. Okuma bitince ya da hata olunca forma olay (event) gönderir. |
+| `KonusmaTanima` | `SpeechRecognitionEngine` ile tanıma: `MikrofondanDinle`, `DosyadanTani`, `Durdur`, `TxtOlarakKaydet`. Tanınan cümleleri `Sonuclar` listesinde tutar, `MetinTanindi` olayıyla forma bildirir. |
+| `TanimaSonucu` | Tek bir tanıma sonucu: `Zaman`, `Metin`, `GuvenYuzdesi` |
+| `KonusmaHatasi` | Kullanıcıya gösterilecek hata mesajları için yazdığım istisna (exception) sınıfı |
+| `Form1` | Arayüz. Sınıfların olaylarını dinleyip şeridi ve butonları günceller. |
+
+Olaylar için kullandığım `delegate` tanımları `Olaylar.cs` dosyasında.
+
+## Ekran Görüntüleri
+
+Metin sesli okunurken (şerit yeşil, Duraklat ve Durdur açık):
+
+![Okunuyor](ekran-goruntuleri/okunuyor.png)
+
+İngilizce metni Zira sesiyle .wav dosyasına kaydedip aynı dosyayı "WAV Dosyasından Tanı" ile tanıttım. Tanınan metin ve zaman damgalı sonuçlar sağda:
+
+![WAV'dan tanıma](ekran-goruntuleri/wav-tanima.png)
+
+Konuşma tanıyıcı yüklü olmayan bilgisayarda "Dinlemeyi Başlat" ya da "WAV Dosyasından Tanı":
+
+![Tanıyıcı yok hatası](ekran-goruntuleri/taniyici-yok-hatasi.png)
+
+## Bilinen Sınırlamalar / Geliştirme Notları
+
+- `System.Speech` sadece bilgisayarda yüklü sesleri ve tanıyıcıları kullanabiliyor. Windows'ta Türkçe konuşma tanıyıcı yok, Türkçe Windows'ta tanıma için İngilizce (English - United States) konuşma paketi yüklenmeli. Okuma için Türkçe ses (Microsoft Tolga) var.
+- Denediğim bilgisayar sanal makineydi; mikrofonla dinlemeyi deneyemedim, tanımayı WAV dosyasıyla denedim.
+- Sadece Windows'ta çalışır.
 
 ## Öğrenci
 
